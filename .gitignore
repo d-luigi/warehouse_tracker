@@ -1,0 +1,5 @@
+backend/target/
+backend/.bench-pg/
+backend/local-db/
+backend/go-legacy.exe
+backend/**/go-legacy.exe

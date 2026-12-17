@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="34" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#17212b">Go vs Rust API latency (local, milliseconds)</text>
+<text x="32" y="54" font-family="Arial,sans-serif" font-size="11" fill="#596773">P50 bars with P95 whiskers · same local PostgreSQL · 1,000 seeded items · 250 requests per route/runtime</text>
+<line x1="88" y1="362" x2="734" y2="362" stroke="#e4e9ed"/>
+<text x="76" y="366" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#596773">0</text>
+<line x1="88" y1="287" x2="734" y2="287" stroke="#e4e9ed"/>
+<text x="76" y="291" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#596773">5.2</text>
+<line x1="88" y1="212" x2="734" y2="212" stroke="#e4e9ed"/>
+<text x="76" y="216" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#596773">10.5</text>
+<line x1="88" y1="137" x2="734" y2="137" stroke="#e4e9ed"/>
+<text x="76" y="141" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#596773">15.8</text>
+<line x1="88" y1="62" x2="734" y2="62" stroke="#e4e9ed"/>
+<text x="76" y="66" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#596773">21</text>
+<rect x="140.666666666667" y="327.4" width="48" height="34.6" rx="3" fill="#667085"/>
+<line x1="164.666666666667" y1="327.4" x2="164.666666666667" y2="306.6" stroke="#17212b" stroke-width="2"/><line x1="157.666666666667" y1="306.6" x2="171.666666666667" y2="306.6" stroke="#17212b" stroke-width="2"/>
+<text x="164.666666666667" y="320.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">2.422</text>
+<rect x="202.666666666667" y="289.228571428571" width="48" height="72.7714285714286" rx="3" fill="#278267"/>
+<line x1="226.666666666667" y1="289.228571428571" x2="226.666666666667" y2="224.942857142857" stroke="#17212b" stroke-width="2"/><line x1="219.666666666667" y1="224.942857142857" x2="233.666666666667" y2="224.942857142857" stroke="#17212b" stroke-width="2"/>
+<text x="226.666666666667" y="282.228571428571" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">5.094</text>
+<text x="195.666666666667" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#17212b">Health</text>
+<rect x="356" y="313.442857142857" width="48" height="48.5571428571429" rx="3" fill="#667085"/>
+<line x1="380" y1="313.442857142857" x2="380" y2="279.728571428571" stroke="#17212b" stroke-width="2"/><line x1="373" y1="279.728571428571" x2="387" y2="279.728571428571" stroke="#17212b" stroke-width="2"/>
+<text x="380" y="306.442857142857" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">3.399</text>
+<rect x="418" y="288.7" width="48" height="73.3" rx="3" fill="#278267"/>
+<line x1="442" y1="288.7" x2="442" y2="216.314285714286" stroke="#17212b" stroke-width="2"/><line x1="435" y1="216.314285714286" x2="449" y2="216.314285714286" stroke="#17212b" stroke-width="2"/>
+<text x="442" y="281.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">5.131</text>
+<text x="411" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#17212b">Summary</text>
+<rect x="571.333333333333" y="208.314285714286" width="48" height="153.685714285714" rx="3" fill="#667085"/>
+<line x1="595.333333333333" y1="208.314285714286" x2="595.333333333333" y2="149.142857142857" stroke="#17212b" stroke-width="2"/><line x1="588.333333333333" y1="149.142857142857" x2="602.333333333333" y2="149.142857142857" stroke="#17212b" stroke-width="2"/>
+<text x="595.333333333333" y="201.314285714286" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">10.758</text>
+<rect x="633.333333333333" y="224.228571428571" width="48" height="137.771428571429" rx="3" fill="#278267"/>
+<line x1="657.333333333333" y1="224.228571428571" x2="657.333333333333" y2="119.828571428571" stroke="#17212b" stroke-width="2"/><line x1="650.333333333333" y1="119.828571428571" x2="664.333333333333" y2="119.828571428571" stroke="#17212b" stroke-width="2"/>
+<text x="657.333333333333" y="217.228571428571" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#17212b">9.644</text>
+<text x="626.333333333333" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#17212b">Item list (1,000)</text>
+<rect x="265" y="440" width="12" height="12" rx="2" fill="#667085"/><text x="283" y="450" font-family="Arial,sans-serif" font-size="11" fill="#17212b">Go p50</text>
+<rect x="360" y="440" width="12" height="12" rx="2" fill="#278267"/><text x="378" y="450" font-family="Arial,sans-serif" font-size="11" fill="#17212b">Rust p50</text>
+<line x1="463" y1="446" x2="463" y2="434" stroke="#17212b" stroke-width="2"/><line x1="457" y1="434" x2="469" y2="434" stroke="#17212b" stroke-width="2"/><text x="475" y="450" font-family="Arial,sans-serif" font-size="11" fill="#17212b">P95 whisker</text>
+</svg>

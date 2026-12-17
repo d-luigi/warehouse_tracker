@@ -53,6 +53,7 @@ button { cursor: pointer; }
   justify-content: space-between;
   gap: 16px;
 }
+.top-actions { display: flex; align-items: center; gap: 12px; }
 .brand h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; }
 .brand p { margin: 8px 0 0; color: var(--ink); }
 
@@ -150,6 +151,7 @@ tr:last-child td { border-bottom: 0; }
 .empty { padding: 48px 24px; text-align: center; }
 .empty h2 { font-size: 1.4rem; margin-bottom: 8px; }
 .empty p { margin: 0 0 18px; color: var(--ink-soft); }
+.empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -219,6 +221,60 @@ tr:last-child td { border-bottom: 0; }
 .bad { color: var(--danger) !important; }
 .good { color: var(--good); }
 .muted { color: var(--ink-soft); }
+
+/* ---------- barcode scanner ---------- */
+.scanner-content { display: flex; flex-direction: column; gap: 12px; }
+.scanner-view {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: #17212b;
+}
+.scanner-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scanner-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #fff;
+  background: #17212b;
+  text-align: center;
+  font-weight: 700;
+}
+.scanner-guide {
+  position: absolute;
+  inset: 25% 9%;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(16, 22, 35, 0.25);
+}
+.scanner-guide span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--sun);
+  box-shadow: 0 0 8px rgba(255, 201, 60, 0.8);
+  animation: scanline 2s ease-in-out infinite alternate;
+}
+@keyframes scanline { from { transform: translateY(-45px); } to { transform: translateY(45px); } }
+.scanner-instructions { margin: 0; color: var(--ink-soft); }
+.scanner-hint { margin: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--wash); color: var(--ink-soft); }
+.scanner-manual { padding-top: 4px; }
+.scanner-footnote { margin: 0; color: var(--ink-soft); font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-guide span { animation: none; }
+}
+
+@media (max-width: 560px) {
+  .top-actions { width: 100%; }
+  .top-actions .btn { flex: 1; }
+}
 
 .segmented { display: flex; gap: 6px; padding: 5px; background: var(--wash); border-radius: var(--radius-control); }
 .seg { flex: 1; border: 0; padding: 9px 8px; border-radius: 10px; background: transparent; font-weight: 800; }

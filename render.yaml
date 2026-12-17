@@ -1,4 +1,4 @@
-# Render Blueprint: creates the Go API and its PostgreSQL database together.
+# Render Blueprint: creates the Rust API and its PostgreSQL database together.
 # Keep this file in the ROOT of your git repo (next to the backend and frontend folders).
 databases:
   - name: warehouse-db
@@ -10,12 +10,11 @@ databases:
 services:
   - type: web
     name: warehouse-tracker-api
-    runtime: go
+    runtime: rust
     rootDir: backend
     plan: free
-    # `go mod tidy` fetches pgx and creates go.sum on the build server.
-    buildCommand: go mod tidy && go build -o app .
-    startCommand: ./app
+    buildCommand: cargo build --release
+    startCommand: ./target/release/warehouse_tracker
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL

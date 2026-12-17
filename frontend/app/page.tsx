@@ -4,11 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { API_URL, api } from "@/lib/api";
 import type { Item, Summary } from "@/lib/types";
 import ItemDialog from "@/components/ItemDialog";
+import BarcodeScanner from "@/components/BarcodeScanner";
 import MovementDialog from "@/components/MovementDialog";
 import HistoryDialog from "@/components/HistoryDialog";
 
 type DialogState =
-  | { kind: "create" }
+  | { kind: "create"; initialSku?: string; lookupBarcode?: boolean }
+  | { kind: "scan" }
   | { kind: "edit"; item: Item }
   | { kind: "move"; item: Item }
   | { kind: "history"; item: Item }
@@ -50,6 +52,22 @@ export default function Home() {
 
   const closeDialog = useCallback(() => setDialog(null), []);
 
+  const handleBarcodeScan = useCallback(async (code: string) => {
+    setDialog({ kind: "create", initialSku: code, lookupBarcode: true });
+    try {
+      const matches = await api.listItems(code, false);
+      const existing = matches.find((candidate) => candidate.sku.toUpperCase() === code.toUpperCase());
+      if (existing) {
+        setDialog((current) =>
+          current?.kind === "create" && current.initialSku === code ? null : current,
+        );
+        setNotice(`${existing.name} is already tracked (${existing.sku}).`);
+      }
+    } catch {
+      // Keep the scanned code in the item form if the existing-item check fails.
+    }
+  }, []);
+
   function done(message: string) {
     setDialog(null);
     setNotice(message);
@@ -76,9 +94,14 @@ export default function Home() {
           <h1>Warehouse Tracker</h1>
           <p>What&apos;s on the shelves, what came in, what went out.</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setDialog({ kind: "create" })}>
-          Add item
-        </button>
+        <div className="top-actions">
+          <button className="btn" onClick={() => setDialog({ kind: "scan" })}>
+            Scan barcode
+          </button>
+          <button className="btn btn-primary" onClick={() => setDialog({ kind: "create" })}>
+            Add item
+          </button>
+        </div>
       </header>
 
       <div className="chips">
@@ -110,8 +133,8 @@ export default function Home() {
 
         {error && (
           <div className="error-box" role="alert">
-            Can&apos;t reach the backend at <code>{API_URL}</code> ({error}). Start it from the
-            backend folder with <code>go run .</code>, then reload this page.
+            Can&apos;t reach the backend at <code>{API_URL}</code> ({error}). Start the local database
+            with <code>.\local-db.ps1 start</code>, then start the API with <code>cargo run</code>.
           </div>
         )}
 
@@ -124,9 +147,14 @@ export default function Home() {
                 : "Add your first item to start tracking stock."}
             </p>
             {!filtering && (
-              <button className="btn btn-primary" onClick={() => setDialog({ kind: "create" })}>
-                Add item
-              </button>
+              <div className="empty-actions">
+                <button className="btn" onClick={() => setDialog({ kind: "scan" })}>
+                  Scan barcode
+                </button>
+                <button className="btn btn-primary" onClick={() => setDialog({ kind: "create" })}>
+                  Add item
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -178,7 +206,17 @@ export default function Home() {
         )}
       </section>
 
-      {dialog?.kind === "create" && <ItemDialog onClose={closeDialog} onDone={done} />}
+      {dialog?.kind === "scan" && (
+        <BarcodeScanner onClose={closeDialog} onScan={handleBarcodeScan} />
+      )}
+      {dialog?.kind === "create" && (
+        <ItemDialog
+          initialSku={dialog.initialSku}
+          lookupBarcode={dialog.lookupBarcode}
+          onClose={closeDialog}
+          onDone={done}
+        />
+      )}
       {dialog?.kind === "edit" && <ItemDialog item={dialog.item} onClose={closeDialog} onDone={done} />}
       {dialog?.kind === "move" && <MovementDialog item={dialog.item} onClose={closeDialog} onDone={done} />}
       {dialog?.kind === "history" && <HistoryDialog item={dialog.item} onClose={closeDialog} />}

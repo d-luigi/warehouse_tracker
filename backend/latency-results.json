@@ -1,0 +1,44 @@
+[
+  {
+    "route": "Health",
+    "runtime": "Go",
+    "samples": 250,
+    "p50_ms": 2.422,
+    "p95_ms": 3.878
+  },
+  {
+    "route": "Health",
+    "runtime": "Rust",
+    "samples": 250,
+    "p50_ms": 5.094,
+    "p95_ms": 9.594
+  },
+  {
+    "route": "Summary",
+    "runtime": "Go",
+    "samples": 250,
+    "p50_ms": 3.399,
+    "p95_ms": 5.759
+  },
+  {
+    "route": "Summary",
+    "runtime": "Rust",
+    "samples": 250,
+    "p50_ms": 5.131,
+    "p95_ms": 10.198
+  },
+  {
+    "route": "Item list (1,000)",
+    "runtime": "Go",
+    "samples": 250,
+    "p50_ms": 10.758,
+    "p95_ms": 14.9
+  },
+  {
+    "route": "Item list (1,000)",
+    "runtime": "Rust",
+    "samples": 250,
+    "p50_ms": 9.644,
+    "p95_ms": 16.952
+  }
+]
